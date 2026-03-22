@@ -1,0 +1,47 @@
+* {
+    box-shadow: none;
+    outline: none;
+}
+
+window {
+    background: rgba(0, 0, 0, 0.4); 
+}
+
+button {
+    color: transparent; /* Ensures no phantom text appears */
+    background-color: rgba(245, 245, 245, 0.9);
+    border: none;
+    border-radius: 40px; 
+    margin: 20px; 
+    
+    /* SVG Image Controls */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%; /* Adjust this percentage to make the SVG bigger or smaller inside the button */
+    
+    transition: all 0.2s ease-in-out;
+}
+
+/* Map your specific SVGs */
+#shutdown {
+    background-image: url("/home/tom/.config/wlogout/icons/power.svg");
+}
+
+#reboot {
+    background-image: url("/home/tom/.config/wlogout/icons/reboot.svg");
+}
+
+#bios {
+    background-image: url("/home/tom/.config/wlogout/icons/bios.svg");
+}
+
+#logout {
+    background-image: url("/home/tom/.config/wlogout/icons/logout.svg");
+}
+
+/* Hover pop effect */
+button:hover, button:focus {
+    background-color: #ffffff;
+    border-radius: 20px; 
+    background-size: 70%; /* Creates a really nice zoom effect on the icon when hovered */
+}

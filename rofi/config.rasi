@@ -1,0 +1,147 @@
+/* ~/.config/rofi/config.rasi */
+
+configuration {
+    modi: "drun";
+    show-icons: true;
+    icon-theme: "Papirus";
+    font: "JetBrainsMono Nerd Font 14";
+    drun-display-format: "{icon} {name}";
+}
+
+* {
+    /* Everforest Light Colors */
+    bg-green: rgba(230, 235, 207, 0.95); 
+    bg-white: #fdf6e3;
+    border-col: #8da101; 
+    text-col: #8da101; 
+    selected-col: #8da101;
+    selected-text: #fdf6e3;
+    
+    /* Forces transparency on all elements by default */
+    background-color: transparent;
+}
+
+window {
+    width: 800px; 
+    location: southwest;
+    x-offset: 20px;
+    y-offset: -20px;
+    border: 5px; 
+    border-color: @border-col;
+    border-radius: 10px; 
+    /* This specifically allows the wallpaper to show through the right pane */
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+mainbox {
+    orientation: horizontal;
+    children: [ left-pane, right-pane ];
+    background-color: transparent; 
+}
+
+/* --- LEFT PANE (Apps & Search) --- */
+left-pane {
+    width: 450px;
+    orientation: vertical;
+    border-radius: 9px;
+    children: [ listview, inputbar ]; 
+    background-color: @bg-green;
+}
+
+listview {
+    padding: 10px;
+    lines: 10;
+    dynamic: true;
+    scrollbar: false;
+    border: 0px;
+}
+
+element {
+    padding: 8px;
+    margin: 2px 0px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @text-col;
+}
+
+element selected.normal {
+    background-color: @selected-col;
+    text-color: @selected-text;
+    border-radius: 8px;
+}
+
+element-text, element-icon {
+    vertical-align: 0.5;
+    text-color: inherit;
+    background-color: inherit;
+}
+
+element-icon {
+    size: 24px;
+    margin: 0px 10px 0px 0px;
+}
+
+/* --- SEARCH BAR --- */
+inputbar {
+    background-color: @bg-white; /* White pill background */
+    border-radius: 15px;         /* Rounded edges */
+    margin: 15px;
+    padding: 12px 20px;          /* Thicker padding for a better look */
+    children: [ entry ]; 
+}
+
+entry {
+    background-color: transparent;
+    text-color: @text-col;
+    placeholder: "Search Apps...";
+    placeholder-color: rgba(141, 161, 1, 0.5);
+}
+
+/* --- RIGHT PANE (Transparent Dashboard) --- */
+right-pane {
+    width: 350px;
+    orientation: vertical;
+    padding: 20px;
+    background-color: transparent; 
+    children: [ user-container, dummy, system-box ];
+}
+
+dummy { expand: true; }
+
+user-container {
+    orientation: horizontal; 
+    spacing: 30px;
+    children: [ icon-avatar, textbox-user ]; /* Changed the first item */
+    horizontal-align: 0.5;
+}
+
+icon-avatar {
+    expand: false;
+    filename: "/home/tom/Pictures/catround.png"; /* Put your absolute path here */
+    size: 80px;
+    border-radius: 40px;
+}
+
+textbox-user {
+    expand: false;
+    content: "Thomas Sadcat"; 
+    font: "JetBrainsMono Nerd Font Bold 18";
+    text-color: rgba(46, 89, 0, 0.8);
+    vertical-align: 0.5;
+    margin: 0px 0px 0px 10px; /* Space between image and text */
+}
+
+system-box {
+    expand: false;
+    children: [ textbox-sys ];
+}
+
+textbox-sys {
+    content: "Arch Linux\nLappytoppy\nDon't touch it or it will shock you";
+    text-color: rgba(0, 0, 0, 0.5);
+    horizontal-align: -1.0; /* 1.0 snaps the text exactly to the right */
+    font: "JetBrainsMono Nerd Font Bold 12";
+}

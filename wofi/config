@@ -1,0 +1,5 @@
+show=drun
+show_icons=true
+icon_size=24
+prompt=Search Apps...
+allow_images=true

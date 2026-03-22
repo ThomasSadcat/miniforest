@@ -1,0 +1,56 @@
+/* Everforest Light - Sharp & Semi-Opaque */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+    border-radius: 0px; /* Forces sharp corners */
+}
+
+window {
+    margin: 0px;
+    border: 2px solid #8da101; /* Dark green border */
+    background-color: rgba(253, 246, 227, 0.85); /* Waybar bg at 85% opacity */
+}
+
+#input {
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid #e6e2cc;
+    color: #5c6a72;
+    background-color: #fdf6e3; /* Solid background so text is readable */
+}
+
+#inner-box {
+    margin: 5px;
+    border: none;
+    background-color: transparent;
+}
+
+#outer-box {
+    margin: 5px;
+    border: none;
+    background-color: transparent;
+}
+
+#scroll {
+    margin: 0px;
+    border: none;
+}
+
+#text {
+    margin: 5px;
+    color: #5c6a72;
+}
+
+#entry {
+    padding: 5px;
+}
+
+/* Highlight the currently selected application */
+#entry:selected {
+    background-color: #8da101; /* Everforest Green */
+}
+
+#entry:selected #text {
+    color: #fdf6e3; /* Light text on green background */
+}

@@ -1,0 +1,92 @@
+/* Everforest Light Palette */
+@define-color bg rgba(253, 246, 227, 0.7);
+@define-color fg      #5c6a72;
+@define-color green   #8da101;
+@define-color aqua    #35a77c;
+@define-color orange  #f57d26;
+@define-color red     #e66868;
+@define-color border  #e6e2cc;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @bg;
+    border-bottom: 2px solid @border;
+    color: @fg;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: @fg;
+    font-weight: bold;
+}
+
+#workspaces button.active {
+    color: @green;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#tray {
+    padding: 0 10px;
+    margin: 4px 0;
+    border-left: 1px solid @border;
+    color: @fg;
+}
+
+#clock {
+    color: @fg;
+}
+
+#battery.charging {
+    color: @green;
+}
+
+#battery.warning:not(.charging) {
+    color: @orange;
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: @red;
+        color: @bg;
+    }
+}
+#bluetooth {
+    padding: 0 10px;
+    color: #333333; /* Dark gray for a light theme */
+    background-color: #f0f0f0; 
+    border-radius: 5px;
+    margin: 4px 0;
+}
+
+#bluetooth.connected {
+    color: #ffffff;
+    background-color: #0078d4; /* A nice blue when headphones are connected */
+}
+
+#bluetooth.disabled {
+    color: #a0a0a0;
+}
